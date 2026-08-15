@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Köstebek Vur</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  .hud{display:flex;gap:24px;font-weight:800;font-size:18px}.hud b{color:#10b981}
+  #grid{display:grid;grid-template-columns:repeat(3,90px);gap:14px}
+  .hole{width:90px;height:90px;border-radius:50%;background:#1f1f1f;border:2px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:44px;cursor:pointer;overflow:hidden;position:relative}
+  .mole{transform:translateY(100%);transition:transform .12s}
+  .mole.up{transform:translateY(0)}
+  button{background:#10b981;color:#052e1a;border:none;padding:12px 26px;border-radius:999px;font-weight:800;cursor:pointer}
+  #msg{color:#f59e0b;font-weight:800;min-height:20px}
+</style></head>
+<body><div class="wrap">
+  <div class="hud">Skor: <b id="score">0</b> &nbsp; Süre: <b id="time">30</b>s</div>
+  <div id="grid"></div>
+  <div id="msg"></div>
+  <button id="start">Başla</button>
+</div>
+<script>
+const grid=document.getElementById('grid');let holes=[],score,time,gi,mi,active=-1,running=false;
+for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hole';const m=document.createElement('div');m.className='mole';m.textContent='🐹';h.appendChild(m);
+  h.onclick=()=>{if(running&&i===active){score+=1;document.getElementById('score').textContent=score;m.classList.remove('up');active=-1;}};grid.appendChild(h);holes.push(m);}
+function pop(){if(active>=0)holes[active].classList.remove('up');active=(Math.random()*9)|0;holes[active].classList.add('up');}
+function start(){score=0;time=30;document.getElementById('score').textContent=0;document.getElementById('time').textContent=30;document.getElementById('msg').textContent='';running=true;
+  document.getElementById('start').textContent='Oynanıyor...';mi=setInterval(pop,750);
+  gi=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0)stop();},1000);}
+function stop(){running=false;clearInterval(mi);clearInterval(gi);if(active>=0)holes[active].classList.remove('up');active=-1;
+  document.getElementById('msg').textContent='⏰ Süre bitti! Skor: '+score;document.getElementById('start').textContent='Tekrar Oyna';}
+document.getElementById('start').onclick=()=>{if(!running)start();};
+</script></body></html>

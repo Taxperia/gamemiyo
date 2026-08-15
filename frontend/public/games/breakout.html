@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick Breaker</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .hud{font-weight:800}.hud b{color:#10b981}
+  #stage{position:relative}
+  canvas{background:#0f0f0f;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 0 40px rgba(16,185,129,.15)}
+  .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,15,15,.85);border-radius:12px}
+  button{background:#10b981;color:#052e1a;border:none;padding:12px 26px;border-radius:999px;font-weight:800;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+  <div class="hud">Skor: <b id="score">0</b> &nbsp; Can: <b id="lives">3</b></div>
+  <div id="stage"><canvas id="c" width="420" height="380"></canvas>
+    <div class="msg" id="msg"><div style="font-size:24px;font-weight:800">🧱 Brick Breaker</div><button id="start">Başla</button></div></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=420,H=380;
+const COLORS=['#ef4444','#f59e0b','#facc15','#10b981','#8b5cf6'];
+let paddle,ball,bricks,score,lives,anim,running;
+function init(){paddle={x:W/2-45,w:90,h:12};ball={x:W/2,y:H-40,dx:3.2,dy:-3.2,r:7};
+  bricks=[];for(let r=0;r<5;r++)for(let ci=0;ci<8;ci++)bricks.push({x:ci*50+12,y:r*22+30,w:44,h:16,c:COLORS[r],alive:true});
+  score=0;lives=3;upd();}
+function upd(){document.getElementById('score').textContent=score;document.getElementById('lives').textContent=lives;}
+function draw(){x.fillStyle='#0f0f0f';x.fillRect(0,0,W,H);
+  bricks.forEach(b=>{if(!b.alive)return;x.fillStyle=b.c;x.shadowColor=b.c;x.shadowBlur=8;x.fillRect(b.x,b.y,b.w,b.h);});
+  x.shadowBlur=0;x.fillStyle='#10b981';x.fillRect(paddle.x,H-20,paddle.w,paddle.h);
+  x.beginPath();x.fillStyle='#f5f5f7';x.shadowColor='#fff';x.shadowBlur=10;x.arc(ball.x,ball.y,ball.r,0,7);x.fill();x.shadowBlur=0;}
+function step(){ball.x+=ball.dx;ball.y+=ball.dy;
+  if(ball.x<ball.r||ball.x>W-ball.r)ball.dx*=-1;
+  if(ball.y<ball.r)ball.dy*=-1;
+  if(ball.y>H-20-ball.r&&ball.y<H-8&&ball.x>paddle.x&&ball.x<paddle.x+paddle.w){ball.dy=-Math.abs(ball.dy);ball.dx+=((ball.x-(paddle.x+paddle.w/2))/paddle.w)*2;}
+  if(ball.y>H){lives--;upd();if(lives<=0)return end('💀 Oyun Bitti');ball={x:W/2,y:H-40,dx:3.2,dy:-3.2,r:7};}
+  bricks.forEach(b=>{if(b.alive&&ball.x>b.x&&ball.x<b.x+b.w&&ball.y>b.y&&ball.y<b.y+b.h){b.alive=false;ball.dy*=-1;score+=10;upd();}});
+  if(bricks.every(b=>!b.alive))return end('🏆 Kazandın! Skor: '+score);
+  draw();anim=requestAnimationFrame(step);}
+function end(t){cancelAnimationFrame(anim);running=false;const m=document.getElementById('msg');m.style.display='flex';
+  m.innerHTML='<div style="font-size:22px;font-weight:800">'+t+'</div><button id="start">Tekrar</button>';document.getElementById('start').onclick=play;}
+function play(){document.getElementById('msg').style.display='none';init();running=true;cancelAnimationFrame(anim);step();}
+document.getElementById('start').onclick=play;
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();paddle.x=Math.max(0,Math.min(W-paddle.w,e.clientX-r.left-paddle.w/2));});
+c.addEventListener('touchmove',e=>{const r=c.getBoundingClientRect();paddle.x=Math.max(0,Math.min(W-paddle.w,e.touches[0].clientX-r.left-paddle.w/2));e.preventDefault();},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')paddle.x=Math.max(0,paddle.x-24);if(e.key==='ArrowRight')paddle.x=Math.min(W-paddle.w,paddle.x+24);});
+init();draw();
+</script></body></html>

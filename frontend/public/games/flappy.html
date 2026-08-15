@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flappy Neon</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .hud{font-weight:800}.hud b{color:#10b981}
+  #stage{position:relative}
+  canvas{background:#0f0f0f;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 0 40px rgba(16,185,129,.15);cursor:pointer}
+  .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,15,15,.82);border-radius:12px}
+  button{background:#10b981;color:#052e1a;border:none;padding:12px 26px;border-radius:999px;font-weight:800;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+  <div class="hud">Skor: <b id="score">0</b> &nbsp; Rekor: <b id="best">0</b></div>
+  <div id="stage"><canvas id="c" width="360" height="440"></canvas>
+    <div class="msg" id="msg"><div style="font-size:22px;font-weight:800">🐤 Flappy Neon</div><div style="font-size:13px;color:#a1a1aa">Boşluk / Tıkla ile zıpla</div><button id="start">Başla</button></div></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=360,H=440;
+let bird,pipes,score,best=+(localStorage.flappyBest||0),anim,running;const GAP=130,PW=54;
+document.getElementById('best').textContent=best;
+function init(){bird={y:H/2,v:0,r:12};pipes=[{x:W,h:120}];score=0;document.getElementById('score').textContent=0;}
+function flap(){if(running)bird.v=-6;}
+function draw(){x.fillStyle='#0f0f0f';x.fillRect(0,0,W,H);
+  pipes.forEach(p=>{x.fillStyle='#10b981';x.shadowColor='#10b981';x.shadowBlur=12;
+    x.fillRect(p.x,0,PW,p.h);x.fillRect(p.x,p.h+GAP,PW,H-p.h-GAP);});
+  x.shadowColor='#facc15';x.shadowBlur=14;x.fillStyle='#facc15';x.beginPath();x.arc(90,bird.y,bird.r,0,7);x.fill();x.shadowBlur=0;}
+function step(){bird.v+=0.4;bird.y+=bird.v;
+  if(pipes[pipes.length-1].x<W-180)pipes.push({x:W,h:40+Math.random()*(H-GAP-120)});
+  pipes.forEach(p=>p.x-=2.4);if(pipes[0].x<-PW){pipes.shift();}
+  pipes.forEach(p=>{if(!p.scored&&p.x+PW<90){p.scored=true;score++;document.getElementById('score').textContent=score;}});
+  const hit=pipes.some(p=>90+bird.r>p.x&&90-bird.r<p.x+PW&&(bird.y-bird.r<p.h||bird.y+bird.r>p.h+GAP));
+  if(hit||bird.y>H||bird.y<0)return end();
+  draw();anim=requestAnimationFrame(step);}
+function end(){cancelAnimationFrame(anim);running=false;if(score>best){best=score;localStorage.flappyBest=best;document.getElementById('best').textContent=best;}
+  const m=document.getElementById('msg');m.style.display='flex';m.innerHTML='<div style="font-size:22px;font-weight:800">💥 Skor: '+score+'</div><button id="start">Tekrar</button>';document.getElementById('start').onclick=play;}
+function play(){document.getElementById('msg').style.display='none';init();running=true;cancelAnimationFrame(anim);step();}
+document.getElementById('start').onclick=play;
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();flap();}});
+c.addEventListener('mousedown',flap);c.addEventListener('touchstart',e=>{flap();e.preventDefault();},{passive:false});
+init();draw();
+</script></body></html>

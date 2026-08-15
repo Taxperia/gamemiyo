@@ -1,0 +1,151 @@
+{
+  "project_identity": {
+    "app_name": "Miyotu Games",
+    "domain": "game.miyotu.com",
+    "description": "A high-octane, next-gen browser HTML5 games portal inspired by classic sites like Oyunskor and Kraloyun, completely modernized for 2026 with sleek dark/light themes, Discord & Email OAuth, interactive theater mode, player stats, and instant browser play.",
+    "archetype": "Cyber-Tactical Arcade / Neo-Gaming Hub",
+    "theme_strategy": "Dual-mode with default Dark Theme built around warm light-black #171717 surfaces, glowing neon emerald & violet accents, sharp glass cards, and a crisp Light Theme toggle (#FAFAFA base)."
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "heading_font_fallback": "sans-serif",
+    "body_font": "Plus Jakarta Sans",
+    "body_font_fallback": "sans-serif",
+    "mono_font": "JetBrains Mono",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "scale": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "card_h3": "text-lg sm:text-xl font-semibold tracking-tight",
+      "subtitle": "text-base sm:text-lg text-muted-foreground font-normal leading-relaxed",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "caption": "text-xs font-mono uppercase tracking-widest text-muted-foreground"
+    }
+  },
+  "colors": {
+    "dark_theme": {
+      "primary_bg": "#171717",
+      "secondary_bg": "#1F1F1F",
+      "card_bg": "#262626",
+      "card_hover_bg": "#2D2D2D",
+      "surface_border": "rgba(255, 255, 255, 0.08)",
+      "surface_border_active": "rgba(16, 185, 129, 0.4)",
+      "text_main": "#F5F5F7",
+      "text_muted": "#A1A1AA",
+      "text_dim": "#71717A",
+      "accent_emerald": "#10B981",
+      "accent_emerald_glow": "rgba(16, 185, 129, 0.25)",
+      "accent_discord": "#5865F2",
+      "accent_violet": "#8B5CF6",
+      "accent_amber": "#F59E0B"
+    },
+    "light_theme": {
+      "primary_bg": "#F8F9FA",
+      "secondary_bg": "#F1F5F9",
+      "card_bg": "#FFFFFF",
+      "card_hover_bg": "#F4F4F5",
+      "surface_border": "#E4E4E7",
+      "surface_border_active": "#10B981",
+      "text_main": "#09090B",
+      "text_muted": "#52525B",
+      "text_dim": "#71717A",
+      "accent_emerald": "#059669",
+      "accent_emerald_glow": "rgba(5, 150, 105, 0.15)",
+      "accent_discord": "#4752C4",
+      "accent_violet": "#7C3AED",
+      "accent_amber": "#D97706"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_philosophy": "Generous 2x-3x padding to avoid crowded legacy flash portal aesthetics. Clean bento structures with high-density visual interest.",
+    "container_padding": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto",
+    "bento_grid": {
+      "hero_layout": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+      "hero_featured_card": "lg:col-span-8 md:row-span-2 relative overflow-hidden rounded-2xl border bg-card p-6 shadow-2xl",
+      "hero_top_picks": "lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4",
+      "catalog_grid": "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6",
+      "category_pills_scroll": "flex items-center gap-3 overflow-x-auto pb-3 pt-1 scrollbar-none"
+    }
+  },
+  "component_guidelines": {
+    "header_nav": {
+      "style": "Sticky top-0 z-50 backdrop-blur-xl bg-[#171717]/80 dark:bg-[#171717]/80 light:bg-white/80 border-b border-border/50 transition-colors duration-200",
+      "elements": [
+        "Brand Logo (Miyotu Games with vibrant emerald glowing controller icon)",
+        "Search bar with live autocomplete and keyboard shortcut trigger (Ctrl+K / Cmd+K)",
+        "Category Nav Dropdown & Instant Filter Chips",
+        "Favorites counter & Quick-Play drawer shortcut",
+        "Dark / Light theme toggle switch with animated Sun/Moon icons",
+        "User Auth Avatar Button (Discord Login / Profile Avatar / Guest Login button)"
+      ]
+    },
+    "game_card": {
+      "container_style": "group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-500/50 hover:shadow-[0_12px_24px_-8px_rgba(16,185,129,0.3)] cursor-pointer",
+      "thumbnail_wrapper": "relative aspect-[4/3] w-full overflow-hidden bg-muted",
+      "thumbnail_image": "h-full w-full object-cover transition-transform duration-500 group-hover:scale-110",
+      "badge": "absolute top-2.5 left-2.5 bg-black/70 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full uppercase tracking-wider",
+      "rating_overlay": "absolute bottom-2.5 right-2.5 bg-black/80 backdrop-blur-md text-amber-400 text-xs font-semibold px-2 py-0.5 rounded-md flex items-center gap-1",
+      "hover_play_button": "absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none group-hover:pointer-events-auto",
+      "hover_play_icon": "w-12 h-12 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300"
+    },
+    "game_player_page": {
+      "frame_container": "relative w-full aspect-video rounded-2xl border border-border overflow-hidden bg-black shadow-2xl transition-all duration-300",
+      "controls_bar": "flex items-center justify-between p-4 bg-card border-t border-border rounded-b-2xl",
+      "actions": [
+        "Fullscreen Mode Toggle",
+        "Theater / Focus Mode Toggle (dims rest of page)",
+        "Favorite / Bookmarking Heart Button",
+        "Like / Dislike Voting",
+        "Share Link with Toast Notification",
+        "Report Game Bug / Feedback modal"
+      ],
+      "tabs_section": "Tabs for Description, How To Play (Controls breakdown), Comments & Discussion, Leaderboard/Stats"
+    },
+    "auth_modal": {
+      "style": "Glassmorphism modal with rich dark background, high contrast borders, and smooth entrance animation.",
+      "methods": [
+        "Discord OAuth button (Primary accent #5865F2 with Discord brand icon & one-click simulation)",
+        "Google OAuth button",
+        "Email & Password Tab with input validation",
+        "Guest quick play notice"
+      ]
+    },
+    "admin_panel": {
+      "style": "High-density dark dashboard table with search, category filtering, game creation modal (title, iframe URL, thumbnail, category, featured status), and bulk actions."
+    }
+  },
+  "micro_interactions_and_motion": {
+    "hover_state": "All interactive buttons require smooth scaling (scale-105 or hover:-translate-y-0.5) and visible contrast adjustments.",
+    "transitions": "Use specific properties (e.g., transition: opacity 0.2s ease, transform 0.2s ease). DO NOT use transition: all.",
+    "page_transitions": "Staggered fade-up entrance for game cards using Tailwind animate-in fade-in slide-in-from-bottom-4 duration-300.",
+    "toast_notifications": "Powered by Sonner with custom emerald/dark themed styling."
+  },
+  "image_urls": {
+    "arcade_hero": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "gaming_room": "https://images.unsplash.com/photo-1511512578047-dfb367046420?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "arcade_cabinet": "https://images.unsplash.com/photo-1572289758057-3e0f4327833b?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "controller_neon": "https://images.unsplash.com/photo-1763986365305-109ad3ddbf2b?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "setup_illuminated": "https://images.unsplash.com/photo-1762983701995-9e75c4d5a812?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "avatars": [
+      "https://images.unsplash.com/photo-1740252117070-7aa2955b25f8?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1740252117027-4275d3f84385?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1740252117013-4fb21771e7ca?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1740252117012-bb53ad05e370?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
+  },
+  "testing_and_accessibility": {
+    "mandatory_data_testid": true,
+    "testid_convention": "All clickable buttons, inputs, category chips, game cards, theme toggles, auth triggers, and modals MUST include clear kebab-case data-testid attributes (e.g. data-testid='game-card-cyber-runner', data-testid='theme-toggle-button', data-testid='discord-login-button').",
+    "contrast_standards": "All text must meet APCA / WCAG AA minimum 4.5:1 contrast against dark #171717 / #262626 backgrounds and light #F8F9FA backgrounds."
+  },
+  "instructions_to_main_agent": [
+    "Ensure dark mode is the default and uses #171717 as the core surface background.",
+    "Support a seamless light theme toggle using Tailwind's 'dark' class on <html> or <body>.",
+    "Add data-testid attributes to all interactive elements for robust automated testing.",
+    "Implement Discord login, Google login, and Email authentication modals.",
+    "Provide a rich catalog with HTML5 browser games (using responsive iframes with game assets or standard HTML5 canvas embeds).",
+    "Include Theater mode (darkening surrounding overlay) and Fullscreen mode for the game detail view.",
+    "Build an Admin modal/panel allowing managers to easily add or edit games in the catalog.",
+    "Never use generic centered layouts or plain black overlays; use glassmorphism and emerald neon accents."
+  ]
+}

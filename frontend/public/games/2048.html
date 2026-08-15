@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2048</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .hud{display:flex;gap:16px;align-items:center}
+  .box{background:#262626;padding:8px 16px;border-radius:10px;text-align:center;font-weight:800}
+  .box small{display:block;color:#a1a1aa;font-weight:600;font-size:11px}
+  .box b{color:#10b981;font-size:20px}
+  #grid{background:#1f1f1f;border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(4,80px);gap:10px;touch-action:none}
+  .cell{width:80px;height:80px;border-radius:10px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;transition:transform .1s}
+  button{background:#10b981;color:#052e1a;border:none;padding:10px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+  #over{color:#f59e0b;font-weight:800;min-height:20px}
+</style></head>
+<body><div class="wrap">
+  <div class="hud"><div class="box"><small>SKOR</small><b id="score">0</b></div><div class="box"><small>REKOR</small><b id="best">0</b></div><button id="new">Yeni Oyun</button></div>
+  <div id="grid"></div>
+  <div id="over"></div>
+</div>
+<script>
+const COL={0:'#2b2b2b',2:'#3a3a3a',4:'#4a4a3a',8:'#f59e0b',16:'#f97316',32:'#ef4444',64:'#e11d48',128:'#10b981',256:'#059669',512:'#8b5cf6',1024:'#7c3aed',2048:'#facc15'};
+let b,score,best=+(localStorage.b2048||0);
+const grid=document.getElementById('grid');
+document.getElementById('best').textContent=best;
+function init(){b=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];score=0;add();add();render();document.getElementById('over').textContent='';}
+function add(){const e=[];b.forEach((r,i)=>r.forEach((v,j)=>{if(!v)e.push([i,j]);}));if(!e.length)return;const[i,j]=e[(Math.random()*e.length)|0];b[i][j]=Math.random()<.9?2:4;}
+function render(){grid.innerHTML='';b.forEach(r=>r.forEach(v=>{const d=document.createElement('div');d.className='cell';d.style.background=COL[v]||'#facc15';d.style.color=v>4?'#1a1a1a':'#f5f5f7';d.textContent=v||'';grid.appendChild(d);}));
+  document.getElementById('score').textContent=score;if(score>best){best=score;localStorage.b2048=best;document.getElementById('best').textContent=best;}}
+function slide(row){let a=row.filter(v=>v);for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score+=a[i];a[i+1]=0;}}a=a.filter(v=>v);while(a.length<4)a.push(0);return a;}
+function rot(m){return m[0].map((_,i)=>m.map(r=>r[i]));}
+function move(dir){let before=JSON.stringify(b);let m=b.map(r=>[...r]);
+  if(dir==='left')m=m.map(slide);
+  if(dir==='right')m=m.map(r=>slide(r.reverse()).reverse());
+  if(dir==='up'){m=rot(m).map(slide);m=rot(m);}
+  if(dir==='down'){m=rot(m).map(r=>slide(r.reverse()).reverse());m=rot(m);}
+  b=m;if(JSON.stringify(b)!==before){add();render();check();}}
+function check(){let full=b.every(r=>r.every(v=>v));let mov=false;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(j<3&&b[i][j]===b[i][j+1])mov=true;if(i<3&&b[i][j]===b[i+1][j])mov=true;}
+  if(full&&!mov)document.getElementById('over').textContent='Oyun Bitti! Skor: '+score;}
+addEventListener('keydown',e=>{const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(k){e.preventDefault();move(k);}});
+document.getElementById('new').onclick=init;
+let ts=null;grid.addEventListener('touchstart',e=>ts=e.touches[0],{passive:true});
+grid.addEventListener('touchend',e=>{if(!ts)return;const t=e.changedTouches[0],dx=t.clientX-ts.clientX,dy=t.clientY-ts.clientY;
+  if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up');});
+init();
+</script></body></html>

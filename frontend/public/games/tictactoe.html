@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XOX</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  #status{font-size:20px;font-weight:800;min-height:26px}
+  #board{display:grid;grid-template-columns:repeat(3,90px);gap:10px}
+  .c{width:90px;height:90px;background:#262626;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;cursor:pointer;transition:background .15s}
+  .c:hover{background:#2d2d2d}
+  .c.x{color:#10b981}.c.o{color:#8b5cf6}
+  button{background:#10b981;color:#052e1a;border:none;padding:10px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+  <div id="status">Sıra sende (X)</div>
+  <div id="board"></div>
+  <button id="new">Yeni Oyun</button>
+</div>
+<script>
+const board=document.getElementById('board'),st=document.getElementById('status');
+let b,over;const WIN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function init(){b=Array(9).fill('');over=false;st.textContent='Sıra sende (X)';render();}
+function render(){board.innerHTML='';b.forEach((v,i)=>{const d=document.createElement('div');d.className='c '+(v==='X'?'x':v==='O'?'o':'');d.textContent=v;d.onclick=()=>play(i);board.appendChild(d);});}
+function winner(bd){for(const[a,c,d]of WIN)if(bd[a]&&bd[a]===bd[c]&&bd[a]===bd[d])return bd[a];return bd.every(v=>v)?'draw':null;}
+function play(i){if(over||b[i])return;b[i]='X';render();let w=winner(b);if(w)return end(w);
+  st.textContent='Bilgisayar düşünüyor...';setTimeout(ai,350);}
+function ai(){let m=best('O');b[m]='O';render();let w=winner(b);if(w)return end(w);st.textContent='Sıra sende (X)';}
+function best(p){const o=p,h=p==='O'?'X':'O';
+  function mm(bd,pl){const w=winner(bd);if(w==='O')return{s:10};if(w==='X')return{s:-10};if(w==='draw')return{s:0};
+    let moves=[];bd.forEach((v,i)=>{if(!v){const nb=[...bd];nb[i]=pl;moves.push({i,s:mm(nb,pl==='O'?'X':'O').s});}});
+    return pl==='O'?moves.reduce((a,b)=>b.s>a.s?b:a):moves.reduce((a,b)=>b.s<a.s?b:a);}
+  return mm(b,'O').i;}
+function end(w){over=true;st.textContent=w==='draw'?'🤝 Berabere!':w==='X'?'🎉 Kazandın!':'🤖 Bilgisayar kazandı';}
+document.getElementById('new').onclick=init;init();
+</script></body></html>

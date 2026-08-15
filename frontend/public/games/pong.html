@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Pong</title>
+<style>
+  html,body{margin:0;height:100%;background:#171717;color:#f5f5f7;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .hud{font-weight:800;font-size:22px}.hud b{color:#10b981}
+  #stage{position:relative}
+  canvas{background:#0f0f0f;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 0 40px rgba(139,92,246,.15)}
+  .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,15,15,.85);border-radius:12px}
+  button{background:#10b981;color:#052e1a;border:none;padding:12px 26px;border-radius:999px;font-weight:800;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+  <div class="hud"><b id="you">0</b> : <span id="cpu" style="color:#8b5cf6">0</span></div>
+  <div id="stage"><canvas id="c" width="440" height="320"></canvas>
+    <div class="msg" id="msg"><div style="font-size:22px;font-weight:800">🏓 Neon Pong</div><div style="font-size:13px;color:#a1a1aa">↑ ↓ / fare ile oyna · ilk 5 sayı kazanır</div><button id="start">Başla</button></div></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=440,H=320;
+let pl,cp,ball,sy,sc,anim,running;
+function init(){pl={y:H/2-35};cp={y:H/2-35};ball={x:W/2,y:H/2,dx:4,dy:3};sy=0;sc=0;upd();}
+function upd(){document.getElementById('you').textContent=sy;document.getElementById('cpu').textContent=sc;}
+function draw(){x.fillStyle='#0f0f0f';x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.1)';x.setLineDash([6,10]);x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();x.setLineDash([]);
+  x.fillStyle='#10b981';x.shadowColor='#10b981';x.shadowBlur=10;x.fillRect(12,pl.y,10,70);
+  x.fillStyle='#8b5cf6';x.shadowColor='#8b5cf6';x.fillRect(W-22,cp.y,10,70);
+  x.fillStyle='#f5f5f7';x.shadowColor='#fff';x.beginPath();x.arc(ball.x,ball.y,7,0,7);x.fill();x.shadowBlur=0;}
+function step(){ball.x+=ball.dx;ball.y+=ball.dy;
+  if(ball.y<7||ball.y>H-7)ball.dy*=-1;
+  cp.y+=(ball.y-(cp.y+35))*0.08;cp.y=Math.max(0,Math.min(H-70,cp.y));
+  if(ball.x<24&&ball.y>pl.y&&ball.y<pl.y+70){ball.dx=Math.abs(ball.dx)+0.2;ball.dy+=((ball.y-(pl.y+35))/35)*2;}
+  if(ball.x>W-24&&ball.y>cp.y&&ball.y<cp.y+70){ball.dx=-Math.abs(ball.dx)-0.2;ball.dy+=((ball.y-(cp.y+35))/35)*2;}
+  if(ball.x<0){sc++;upd();reset();}
+  if(ball.x>W){sy++;upd();reset();}
+  if(sy>=5||sc>=5)return end(sy>=5?'🏆 Kazandın!':'🤖 Bilgisayar kazandı');
+  draw();anim=requestAnimationFrame(step);}
+function reset(){ball={x:W/2,y:H/2,dx:(Math.random()>.5?4:-4),dy:(Math.random()*4-2)};}
+function end(t){cancelAnimationFrame(anim);running=false;const m=document.getElementById('msg');m.style.display='flex';
+  m.innerHTML='<div style="font-size:22px;font-weight:800">'+t+'</div><button id="start">Tekrar</button>';document.getElementById('start').onclick=play;}
+function play(){document.getElementById('msg').style.display='none';init();running=true;cancelAnimationFrame(anim);step();}
+document.getElementById('start').onclick=play;
+addEventListener('keydown',e=>{if(e.key==='ArrowUp'){pl.y=Math.max(0,pl.y-26);e.preventDefault();}if(e.key==='ArrowDown'){pl.y=Math.min(H-70,pl.y+26);e.preventDefault();}});
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();pl.y=Math.max(0,Math.min(H-70,e.clientY-r.top-35));});
+c.addEventListener('touchmove',e=>{const r=c.getBoundingClientRect();pl.y=Math.max(0,Math.min(H-70,e.touches[0].clientY-r.top-35));e.preventDefault();},{passive:false});
+init();draw();
+</script></body></html>

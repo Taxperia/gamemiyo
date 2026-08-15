@@ -31,7 +31,10 @@ dist/
 dist
 
 # Environment files (comprehensive coverage)
-
+.env
+.env.*
+**/.env
+**/.env.*
 *token.json*
 *credentials.json*
 
@@ -79,4 +82,4 @@ agenthub/agents/youtube/db
 memory/test_credentials.md
 
 # Mobile development
-android-sdk/
+android-sdk/APP.zip

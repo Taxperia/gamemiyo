@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Loader2, Mail } from "lucide-react";
-import api, { formatError, API } from "@/lib/api";
+import api, { formatError, API, setToken } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
 function DiscordIcon(props) {
@@ -39,6 +39,7 @@ export default function AuthModal({ open, onOpenChange }) {
     setLoading(true);
     try {
       const { data } = await api.post("/auth/login", login);
+      setToken(data.token);
       setUser(data);
       toast.success(`Hoş geldin, ${data.name}!`);
       onOpenChange(false);
@@ -54,6 +55,7 @@ export default function AuthModal({ open, onOpenChange }) {
     setLoading(true);
     try {
       const { data } = await api.post("/auth/register", reg);
+      setToken(data.token);
       setUser(data);
       toast.success(`Hesabın oluşturuldu, hoş geldin ${data.name}!`);
       onOpenChange(false);

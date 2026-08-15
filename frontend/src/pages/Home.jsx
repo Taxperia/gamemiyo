@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import GameCard from "@/components/GameCard";
 import { useAuth } from "@/context/AuthContext";
-import api from "@/lib/api";
+import api, { setToken } from "@/lib/api";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
@@ -24,8 +24,11 @@ export default function Home() {
   useEffect(() => {
     // toast after Discord redirect + refresh session
     if (params.get("auth") === "discord") {
+      const t = params.get("token");
+      if (t) setToken(t);
       refresh().then((u) => u && toast.success(`Hoş geldin, ${u.name}!`));
       params.delete("auth");
+      params.delete("token");
       setParams(params, { replace: true });
     }
     if (params.get("auth_error")) {

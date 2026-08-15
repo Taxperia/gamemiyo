@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Gamepad2 } from "lucide-react";
 import api from "@/lib/api";
+import { setToken } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
 export default function AuthCallback() {
@@ -17,6 +18,7 @@ export default function AuthCallback() {
     (async () => {
       try {
         const { data } = await api.post("/auth/session", {}, { headers: { "X-Session-ID": sessionId } });
+        setToken(data.token);
         setUser(data);
       } catch {
         // ignore, will land as guest

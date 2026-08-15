@@ -181,7 +181,7 @@ async def register(body: RegisterIn, response: Response):
     await db.users.insert_one(user)
     token = await create_session(user["user_id"])
     set_session_cookie(response, token)
-    return public_user(user)
+    return {**public_user(user), "token": token}
 
 
 @api.post("/auth/login")
@@ -192,7 +192,7 @@ async def login(body: LoginIn, response: Response):
         raise HTTPException(status_code=401, detail="E-posta veya şifre hatalı")
     token = await create_session(user["user_id"])
     set_session_cookie(response, token)
-    return public_user(user)
+    return {**public_user(user), "token": token}
 
 
 @api.post("/auth/logout")
@@ -239,7 +239,7 @@ async def google_session(request: Request, response: Response):
         await db.users.insert_one(user)
     token = await create_session(user["user_id"])
     set_session_cookie(response, token)
-    return public_user(user)
+    return {**public_user(user), "token": token}
 
 
 # --- Discord OAuth ---
@@ -308,7 +308,7 @@ async def discord_callback(code: Optional[str] = None, error: Optional[str] = No
             {"$set": {"discord_id": discord_id, "avatar": avatar or user.get("avatar")}},
         )
     token = await create_session(user["user_id"])
-    resp = RedirectResponse(f"{FRONTEND_URL}/?auth=discord")
+    resp = RedirectResponse(f"{FRONTEND_URL}/?auth=discord&token={token}")
     set_session_cookie(resp, token)
     return resp
 
